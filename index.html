@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>المحسوب</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#152E45">
-<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="المحسوب">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#152E45;font:17px/1.8 system-ui,Tahoma,Arial;color:#152E45}main{background:#fff;border-radius:18px;padding:28px 24px;margin:16px;max-width:340px;text-align:center}img{width:150px;height:150px}h1{margin:0 0 6px;font-size:24px}button,a{display:block;width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:14px;margin-top:12px;font:700 17px system-ui,Tahoma,Arial;text-decoration:none;cursor:pointer}button{background:#03588C;color:#fff}a{background:#EEF3F7;color:#152E45}p{margin:0;color:#5B6B80}</style></head>
-<body><main><img src="icon-512.png" alt="المحسوب"><h1>المحسوب</h1><p id="t">ثبّت التطبيق على تليفونك، أو افتحه من هنا.</p><button id="i" hidden>ثبّت التطبيق</button><a id="o" rel="noreferrer">افتح السيستم</a></main>
-<script>
-var U='https://script.google.com/a/~/macros/s/AKfycbxHOaWYSf3JKSq1zUSD7ts2F8gX6MNoDZecvEzV5EonZW8_ir1qNGuSuxyn4msgebVM/exec',I=document.getElementById('i'),T=document.getElementById('t'),P;
-document.getElementById('o').href=U;
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)location.replace(U);
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-4aRxeFmEwjZjkYSN9bi0S/1yRBJYihJlKrulZo0/psg='; frame-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المحسوب</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#152E45">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="المحسوب"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>html,body{height:100%}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#152E45;font:17px/1.8 system-ui,Tahoma,Arial;color:#152E45}main{background:#fff;border-radius:18px;padding:28px 24px;margin:16px;max-width:340px;text-align:center}img{width:150px;height:150px}h1{margin:0 0 6px;font-size:24px}button{display:block;width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:14px;margin-top:12px;font:700 17px system-ui,Tahoma,Arial;cursor:pointer;background:#03588C;color:#fff}#o{background:#EEF3F7;color:#152E45}p{margin:0;color:#5B6B80}[hidden]{display:none!important}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#152E45}</style></head>
+<body><main><img src="icon-512.png" alt="المحسوب"><h1>المحسوب</h1><p id="t">ثبّت التطبيق على تليفونك، أو افتحه من هنا.</p><button id="i" hidden>ثبّت التطبيق</button><button id="o">افتح السيستم</button></main>
+<script>var U='https://script.google.com/a/~/macros/s/AKfycbxHOaWYSf3JKSq1zUSD7ts2F8gX6MNoDZecvEzV5EonZW8_ir1qNGuSuxyn4msgebVM/exec',G=function(x){return document.getElementById(x)},I=G('i'),T=G('t'),P,F;
+function go(){if(F)return;if(!navigator.onLine){T.textContent='مفيش نت. شغّل النت ودوس "افتح السيستم".';return}F=document.createElement('iframe');F.title='سيستم المحسوب';F.allow='clipboard-write; web-share';F.src=U;document.body.appendChild(F)}
+G('o').onclick=go;
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone||/[?&]app=1/.test(location.search)||!/Android|iPhone|iPad|Mobile/.test(navigator.userAgent))go();
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();P=e;I.hidden=false});
 I.onclick=function(){P&&P.prompt()};
 addEventListener('appinstalled',function(){I.hidden=true;T.textContent='اتثبّت. هتلاقيه باسم "المحسوب" في قايمة التطبيقات.'});
-setTimeout(function(){if(!P&&I.hidden)T.textContent=/iPhone|iPad/.test(navigator.userAgent)?'من سفاري: زرار المشاركة، وبعده "إضافة إلى الشاشة الرئيسية".':'من كروم: ⋮ وبعدها "إضافة إلى الشاشة الرئيسية"، وبعدها "تثبيت".'},4000);
-</script></body></html>
+setTimeout(function(){if(!P&&I.hidden&&!F)T.textContent=/iPhone|iPad/.test(navigator.userAgent)?'من سفاري: زرار المشاركة، وبعده "إضافة إلى الشاشة الرئيسية".':'من كروم: ⋮ وبعدها "إضافة إلى الشاشة الرئيسية"، وبعدها "تثبيت".'},4000);</script></body></html>
